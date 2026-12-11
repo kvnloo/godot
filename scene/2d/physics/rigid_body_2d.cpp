@@ -159,6 +159,7 @@ void RigidBody2D::_sync_body_state(PhysicsDirectBodyState2D *p_state) {
 
 	linear_velocity = p_state->get_linear_velocity();
 	angular_velocity = p_state->get_angular_velocity();
+	computed_center_of_mass = p_state->get_center_of_mass_local();
 
 	contact_count = p_state->get_contact_count();
 

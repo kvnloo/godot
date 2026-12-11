@@ -157,6 +157,7 @@ void RigidBody3D::_sync_body_state(PhysicsDirectBodyState3D *p_state) {
 
 	linear_velocity = p_state->get_linear_velocity();
 	angular_velocity = p_state->get_angular_velocity();
+	computed_center_of_mass = p_state->get_center_of_mass_local();
 
 	inverse_inertia_tensor = p_state->get_inverse_inertia_tensor();
 

@@ -64,6 +64,7 @@ private:
 	Vector3 inertia;
 	CenterOfMassMode center_of_mass_mode = CENTER_OF_MASS_MODE_AUTO;
 	Vector3 center_of_mass;
+	Vector3 computed_center_of_mass;
 
 	Ref<PhysicsMaterial> physics_material_override;
 
@@ -173,12 +174,16 @@ public:
 	void set_linear_velocity(const Vector3 &p_velocity);
 	Vector3 get_linear_velocity() const override;
 
+	_FORCE_INLINE_ const Vector3 &get_effective_center_of_mass() const {
+		return center_of_mass_mode == CENTER_OF_MASS_MODE_AUTO ? computed_center_of_mass : center_of_mass;
+	}
+
 	_FORCE_INLINE_ Vector3 get_velocity_at_local_position(const Vector3 &p_position) const {
-		return linear_velocity + angular_velocity.cross(p_position + get_global_position() - to_global(center_of_mass));
+		return linear_velocity + angular_velocity.cross(p_position + get_global_position() - to_global(get_effective_center_of_mass()));
 	}
 
 	_FORCE_INLINE_ Vector3 get_velocity_at_position(const Vector3 &p_position) const {
-		return linear_velocity + angular_velocity.cross(p_position - to_global(center_of_mass));
+		return linear_velocity + angular_velocity.cross(p_position - to_global(get_effective_center_of_mass()));
 	}
 
 	void set_axis_velocity(const Vector3 &p_axis);

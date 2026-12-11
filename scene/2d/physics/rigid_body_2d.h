@@ -71,6 +71,7 @@ private:
 	real_t inertia = 0.0;
 	CenterOfMassMode center_of_mass_mode = CENTER_OF_MASS_MODE_AUTO;
 	Vector2 center_of_mass;
+	Vector2 computed_center_of_mass;
 
 	Ref<PhysicsMaterial> physics_material_override;
 	real_t gravity_scale = 1.0;
@@ -191,13 +192,17 @@ public:
 	void set_linear_velocity(const Vector2 &p_velocity);
 	Vector2 get_linear_velocity() const;
 
+	_FORCE_INLINE_ const Vector2 &get_effective_center_of_mass() const {
+		return center_of_mass_mode == CENTER_OF_MASS_MODE_AUTO ? computed_center_of_mass : center_of_mass;
+	}
+
 	_FORCE_INLINE_ Vector2 get_velocity_at_local_position(const Vector2 &p_position) const {
-		const Vector2 com_to_pos = p_position + get_global_position() - to_global(center_of_mass);
+		const Vector2 com_to_pos = p_position + get_global_position() - to_global(get_effective_center_of_mass());
 		return linear_velocity + Vector2(-angular_velocity * com_to_pos.y, angular_velocity * com_to_pos.x);
 	}
 
 	_FORCE_INLINE_ Vector2 get_velocity_at_position(const Vector2 &p_position) const {
-		const Vector2 com_to_pos = p_position - to_global(center_of_mass);
+		const Vector2 com_to_pos = p_position - to_global(get_effective_center_of_mass());
 		return linear_velocity + Vector2(-angular_velocity * com_to_pos.y, angular_velocity * com_to_pos.x);
 	}
 
